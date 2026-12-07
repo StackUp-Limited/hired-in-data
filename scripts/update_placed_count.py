@@ -11,10 +11,12 @@ The pages only change when the count is ABOVE the floor (70). The shown
 number never goes down: if the pages already say a higher number, they stay.
 
 Only these exact spots are touched (everything else is left alone):
-  hired-in-data/{root,egor,mandy}/index.html
+  every .html under hired-in-data/{root,egor,mandy}/ (main pages, /scholarship,
+  Mandy's lead magnets)
     - <div class="stat-value">N+</div>   (directly above the "...placed" label)
     - <h2>N+ placed. Here's a few.</h2>
     - meta description / og:description "N+ placed"
+    - "N+ data professionals placed" (lead magnet bylines and trust lines)
   webinar/index.html
     - <div class="stat"><b>N+</b><span>Data, ML and AI professionals placed</span></div>
 """
@@ -33,6 +35,8 @@ PATTERNS = [
     re.compile(r'(<h2>)(\d+)(\+ placed\.)'),
     # meta descriptions
     re.compile(r'(content="[^"]*?)(\d+)(\+ placed,)'),
+    # lead magnets: "50+ data professionals placed"
+    re.compile(r'(\b)(\d+)(\+ data professionals placed)', re.IGNORECASE),
     # webinar stat
     re.compile(r'(<div class="stat"><b>)(\d+)(\+</b><span>[^<]*placed)'),
 ]
@@ -53,7 +57,7 @@ def main():
     args = [a for a in sys.argv[1:] if a != "--dry-run"]
     dry = "--dry-run" in sys.argv
     xlsx, hid, webinar = args
-    files = [Path(hid) / d / "index.html" for d in ("root", "egor", "mandy")]
+    files = sorted(f for d in ("root", "egor", "mandy") for f in (Path(hid) / d).rglob("*.html"))
     files.append(Path(webinar) / "index.html")
 
     count = count_placed(xlsx)
