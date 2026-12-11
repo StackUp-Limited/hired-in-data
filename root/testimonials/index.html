@@ -294,6 +294,105 @@
     border: none;
   }
 
+/* What stands in for a featured story's player until someone clicks it. Sized
+   by .video-embed above, so swapping in the real embed doesn't move the page.
+   The poster is a hand-picked still of the client - see the `poster` const in
+   build.js for why Loom's own thumbnail isn't used. It's optional: with no
+   poster the panel's black background shows through and the control still
+   reads. */
+.video-facade {
+  display: block;
+  padding-top: 0;
+  padding-left: 0;
+  padding-right: 0;
+  cursor: pointer;
+  font: inherit;
+  color: #fff;
+  appearance: none;
+}
+/* Fills the frame whatever the still's own shape - Billy's recording is 4:3
+   while the screenshot of it is 16:9, so something has to be cropped. */
+.facade-shot {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+/* Darkens the still just enough that the white play button and the label below
+   it hold up over a bright frame. */
+.video-facade::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(rgba(0, 0, 0, .28), rgba(0, 0, 0, .28) 55%, rgba(0, 0, 0, .55));
+}
+.facade-play, .facade-label { position: absolute; left: 50%; transform: translateX(-50%); z-index: 1; }
+.facade-play {
+  top: 50%;
+  margin-top: -34px;
+  width: 68px;
+  height: 68px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, .92);
+  transition: transform .15s ease;
+}
+/* The triangle, drawn rather than shipped as an asset. */
+.facade-play::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-40%, -50%);
+  border-style: solid;
+  border-width: 11px 0 11px 18px;
+  border-color: transparent transparent transparent #111;
+}
+.facade-label {
+  bottom: 1.25rem;
+  width: max-content;
+  max-width: 90%;
+  font-size: .95rem;
+  font-weight: 500;
+  opacity: .85;
+}
+.video-facade:hover .facade-play { transform: translateX(-50%) scale(1.06); }
+.video-facade:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+
+/* Between the click and Loom painting - ~250 requests, so several seconds -
+   the poster stays up under a spinner and the iframe is held invisible, rather
+   than handing over a black rectangle that reads as a broken video.
+
+   Deliberately no transition on that opacity: a fade is interpolated, and an
+   interpolation that never advances - a backgrounded tab, a throttled renderer -
+   leaves the video invisible. Binary is worth more here than 200ms of polish. */
+.video-loading iframe { opacity: 0; }
+.video-loading .facade-shot { filter: brightness(.5); }
+.facade-spinner {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 44px;
+  height: 44px;
+  margin: -22px 0 0 -22px;
+  border: 3px solid rgba(255, 255, 255, .35);
+  border-top-color: #fff;
+  border-radius: 50%;
+  animation: facade-spin .8s linear infinite;
+}
+@keyframes facade-spin { to { transform: rotate(360deg); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .facade-play { transition: none; }
+  .video-facade:hover .facade-play { transform: translateX(-50%); }
+  /* Still turns - a loading indicator has to indicate - but slowly enough not
+     to be the kind of motion the preference is asking us to drop. */
+  .facade-spinner { animation-duration: 2.4s; }
+}
+
+  .video-embed { background: #000; }
+  .video-facade { border: 0; width: 100%; }
+
   /* ---- lightbox ---- */
   .lightbox {
     position: fixed; inset: 0;
@@ -765,7 +864,7 @@
         </div>
       </div>
 
-      <div class="proof-row reveal"><div class="video-embed"><video controls playsinline preload="none" poster="/assets/video/avidar-testimonial-poster.jpg"><source src="/assets/video/avidar-testimonial-720p.mp4" type="video/mp4"></video></div></div>
+      <div class="proof-row reveal"><button type="button" class="video-embed video-facade" data-video="/assets/video/avidar-testimonial-720p.mp4"><img class="facade-shot" src="/assets/stories/loomposter_avidar.webp" alt="" loading="lazy" decoding="async"><span class="facade-play" aria-hidden="true"></span><span class="facade-label">Watch Avidar&rsquo;s story</span></button></div>
     </section>
     <section class="story" id="story-shruti">
       <div class="story-hero reveal">
@@ -791,7 +890,7 @@
         </div>
       </div>
 
-      <div class="proof-row reveal"><div class="video-embed"><video controls playsinline preload="none" poster="/assets/video/shruti-testimonial-poster.jpg"><source src="/assets/video/shruti-testimonial-720p.mp4" type="video/mp4"></video></div></div>
+      <div class="proof-row reveal"><button type="button" class="video-embed video-facade" data-video="/assets/video/shruti-testimonial-720p.mp4"><img class="facade-shot" src="/assets/stories/loomposter_shruti.webp" alt="" loading="lazy" decoding="async"><span class="facade-play" aria-hidden="true"></span><span class="facade-label">Watch Shruti&rsquo;s story</span></button></div>
     </section>
     <section class="story" id="story-kesler">
       <div class="story-hero reveal">
@@ -817,7 +916,7 @@
         </div>
       </div>
 
-      <div class="proof-row reveal"><div class="video-embed"><video controls playsinline preload="none" poster="/assets/video/kesler-testimonial-poster.jpg"><source src="/assets/video/kesler-testimonial-720p.mp4" type="video/mp4"></video></div></div>
+      <div class="proof-row reveal"><button type="button" class="video-embed video-facade" data-video="/assets/video/kesler-testimonial-720p.mp4"><img class="facade-shot" src="/assets/stories/loomposter_kesler.webp" alt="" loading="lazy" decoding="async"><span class="facade-play" aria-hidden="true"></span><span class="facade-label">Watch Kesler&rsquo;s story</span></button></div>
     </section>
     <section class="story" id="story-peter">
       <div class="story-hero reveal">
@@ -843,7 +942,7 @@
         </div>
       </div>
 
-      <div class="proof-row reveal"><div class="video-embed"><iframe src="https://www.loom.com/embed/4e464c659ca64b20a3cf278b390d6571" frameborder="0" allowfullscreen loading="lazy"></iframe></div></div>
+      <div class="proof-row reveal"><button type="button" class="video-embed video-facade" data-loom="4e464c659ca64b20a3cf278b390d6571"><img class="facade-shot" src="/assets/stories/loomposter_peter.webp" alt="" loading="lazy" decoding="async"><span class="facade-play" aria-hidden="true"></span><span class="facade-label">Watch Peter&rsquo;s story</span></button></div>
     </section>
     <section class="story" id="story-mark">
       <div class="story-hero reveal">
@@ -870,7 +969,7 @@
       </div>
 
       <div class="proof-row reveal"><img class="zoomable" src="assets/cropped/screenshot_mark.png" alt="Mark's testimonial screenshot" loading="lazy" tabindex="0" role="button" onclick="openLightbox(this.src, this.alt)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openLightbox(this.src,this.alt)}">
-<div class="video-embed"><iframe src="https://www.loom.com/embed/760a289674704109bf71178b3a0fced0" frameborder="0" allowfullscreen loading="lazy"></iframe></div></div>
+<button type="button" class="video-embed video-facade" data-loom="760a289674704109bf71178b3a0fced0"><img class="facade-shot" src="/assets/stories/loomposter_mark.webp" alt="" loading="lazy" decoding="async"><span class="facade-play" aria-hidden="true"></span><span class="facade-label">Watch Mark&rsquo;s story</span></button></div>
     </section>
 
     <section class="story" id="story-billy">
@@ -897,7 +996,7 @@
         </div>
       </div>
 
-      <div class="proof-row reveal"><div class="video-embed"><iframe src="https://www.loom.com/embed/018ab08f3e784f8fb6bf074e0487eae2" frameborder="0" allowfullscreen loading="lazy"></iframe></div></div>
+      <div class="proof-row reveal"><button type="button" class="video-embed video-facade" data-loom="018ab08f3e784f8fb6bf074e0487eae2"><img class="facade-shot" src="/assets/stories/loomposter_billy.webp" alt="" loading="lazy" decoding="async"><span class="facade-play" aria-hidden="true"></span><span class="facade-label">Watch Billy&rsquo;s story</span></button></div>
     </section>
 
     <section class="story" id="story-bach">
@@ -925,7 +1024,7 @@
       </div>
 
       <div class="proof-row reveal"><img class="zoomable" src="assets/cropped/screenshot_bach.png" alt="Bach's testimonial screenshot" loading="lazy" tabindex="0" role="button" onclick="openLightbox(this.src, this.alt)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openLightbox(this.src,this.alt)}">
-<div class="video-embed"><iframe src="https://www.loom.com/embed/b556112fbc274af4adfd2cae4422a9c8" frameborder="0" allowfullscreen loading="lazy"></iframe></div></div>
+<button type="button" class="video-embed video-facade" data-loom="b556112fbc274af4adfd2cae4422a9c8"><img class="facade-shot" src="/assets/stories/loomposter_bach.webp" alt="" loading="lazy" decoding="async"><span class="facade-play" aria-hidden="true"></span><span class="facade-label">Watch Bach&rsquo;s story</span></button></div>
     </section>
 
     <section class="story" id="story-adel">
@@ -953,7 +1052,7 @@
       </div>
 
       <div class="proof-row reveal"><img class="zoomable" src="assets/cropped/screenshot_adel.png" alt="Adel's testimonial screenshot" loading="lazy" tabindex="0" role="button" onclick="openLightbox(this.src, this.alt)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openLightbox(this.src,this.alt)}">
-<div class="video-embed"><iframe src="https://www.loom.com/embed/721d78a0e05643948e230c0f64fd10fc" frameborder="0" allowfullscreen loading="lazy"></iframe></div></div>
+<button type="button" class="video-embed video-facade" data-loom="721d78a0e05643948e230c0f64fd10fc"><img class="facade-shot" src="/assets/stories/loomposter_adel.webp" alt="" loading="lazy" decoding="async"><span class="facade-play" aria-hidden="true"></span><span class="facade-label">Watch Adel&rsquo;s story</span></button></div>
     </section>
 
     <section class="story" id="story-masego">
@@ -980,7 +1079,7 @@
         </div>
       </div>
 
-      <div class="proof-row reveal"><div class="video-embed"><iframe src="https://www.loom.com/embed/e636a41069544c0aac87b5d257576cb5" frameborder="0" allowfullscreen loading="lazy"></iframe></div></div>
+      <div class="proof-row reveal"><button type="button" class="video-embed video-facade" data-loom="e636a41069544c0aac87b5d257576cb5"><img class="facade-shot" src="/assets/stories/loomposter_masego.webp" alt="" loading="lazy" decoding="async"><span class="facade-play" aria-hidden="true"></span><span class="facade-label">Watch Masego&rsquo;s story</span></button></div>
     </section>
 
     <section class="story" id="story-teresa">
@@ -1007,7 +1106,7 @@
         </div>
       </div>
 
-      <div class="proof-row reveal"><div class="video-embed"><iframe src="https://www.loom.com/embed/eb75b57e15414828a0a96254e886c628" frameborder="0" allowfullscreen loading="lazy"></iframe></div></div>
+      <div class="proof-row reveal"><button type="button" class="video-embed video-facade" data-loom="eb75b57e15414828a0a96254e886c628"><img class="facade-shot" src="/assets/stories/loomposter_teresa.webp" alt="" loading="lazy" decoding="async"><span class="facade-play" aria-hidden="true"></span><span class="facade-label">Watch Teresa&rsquo;s story</span></button></div>
     </section>
 
     <section class="story" id="story-michael">
@@ -1034,7 +1133,7 @@
         </div>
       </div>
 
-      <div class="proof-row reveal"><div class="video-embed"><iframe src="https://www.loom.com/embed/e4875a570eb847f4b834e5b0133d4337" frameborder="0" allowfullscreen loading="lazy"></iframe></div></div>
+      <div class="proof-row reveal"><button type="button" class="video-embed video-facade" data-loom="e4875a570eb847f4b834e5b0133d4337"><img class="facade-shot" src="/assets/stories/loomposter_michael.webp" alt="" loading="lazy" decoding="async"><span class="facade-play" aria-hidden="true"></span><span class="facade-label">Watch Michael&rsquo;s story</span></button></div>
     </section>
 
     <section class="story" id="story-islam">
@@ -1061,7 +1160,7 @@
         </div>
       </div>
 
-      <div class="proof-row reveal"><div class="video-embed"><iframe src="https://www.loom.com/embed/d16052506c9a4068be6c6700de34dc01" frameborder="0" allowfullscreen loading="lazy"></iframe></div></div>
+      <div class="proof-row reveal"><button type="button" class="video-embed video-facade" data-loom="d16052506c9a4068be6c6700de34dc01"><img class="facade-shot" src="/assets/stories/loomposter_islam.webp" alt="" loading="lazy" decoding="async"><span class="facade-play" aria-hidden="true"></span><span class="facade-label">Watch Islam&rsquo;s story</span></button></div>
     </section>
 
     <section class="story" id="story-aman">
@@ -1223,7 +1322,7 @@
         </div>
       </div>
 
-      <div class="proof-row reveal"><div class="video-embed"><iframe src="https://www.loom.com/embed/3333d4aa1062404aa1a06faab3513cf5" frameborder="0" allowfullscreen loading="lazy"></iframe></div></div>
+      <div class="proof-row reveal"><button type="button" class="video-embed video-facade" data-loom="3333d4aa1062404aa1a06faab3513cf5"><span class="facade-play" aria-hidden="true"></span><span class="facade-label">Watch Atera&rsquo;s story</span></button></div>
     </section>
 
     <section class="story" id="story-abrar">
@@ -1332,7 +1431,7 @@
       </div>
 
       <div class="proof-row reveal"><img class="zoomable" src="assets/cropped/screenshot_cristina.png" alt="Cristina's testimonial screenshot" loading="lazy" tabindex="0" role="button" onclick="openLightbox(this.src, this.alt)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openLightbox(this.src,this.alt)}">
-<div class="video-embed"><iframe src="https://www.loom.com/embed/174cef74c51c42029d52ba20aaf9ce8a" frameborder="0" allowfullscreen loading="lazy"></iframe></div></div>
+<button type="button" class="video-embed video-facade" data-loom="174cef74c51c42029d52ba20aaf9ce8a"><span class="facade-play" aria-hidden="true"></span><span class="facade-label">Watch Cristina&rsquo;s story</span></button></div>
     </section>
 
     <section class="story" id="story-phoebe">
@@ -1360,7 +1459,7 @@
       </div>
 
       <div class="proof-row reveal"><img class="zoomable" src="assets/cropped/screenshot_phoebe.png" alt="Phoebe's testimonial screenshot" loading="lazy" tabindex="0" role="button" onclick="openLightbox(this.src, this.alt)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openLightbox(this.src,this.alt)}">
-<div class="video-embed"><iframe src="https://www.loom.com/embed/44d5bc306fb3466bb443ddeebe9d3f34" frameborder="0" allowfullscreen loading="lazy"></iframe></div></div>
+<button type="button" class="video-embed video-facade" data-loom="44d5bc306fb3466bb443ddeebe9d3f34"><span class="facade-play" aria-hidden="true"></span><span class="facade-label">Watch Phoebe&rsquo;s story</span></button></div>
     </section>
 
     <section class="story" id="story-anthony">
@@ -1388,7 +1487,7 @@
       </div>
 
       <div class="proof-row reveal"><img class="zoomable" src="assets/cropped/screenshot_anthony.png" alt="Anthony's testimonial screenshot" loading="lazy" tabindex="0" role="button" onclick="openLightbox(this.src, this.alt)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openLightbox(this.src,this.alt)}">
-<div class="video-embed"><iframe src="https://www.loom.com/embed/dd0a3ea93d154aa8ba4ac828a7937522" frameborder="0" allowfullscreen loading="lazy"></iframe></div></div>
+<button type="button" class="video-embed video-facade" data-loom="dd0a3ea93d154aa8ba4ac828a7937522"><img class="facade-shot" src="/assets/stories/loomposter_anthony.webp" alt="" loading="lazy" decoding="async"><span class="facade-play" aria-hidden="true"></span><span class="facade-label">Watch Anthony&rsquo;s story</span></button></div>
     </section>
 
     <section class="story" id="story-shilpa">
@@ -1684,5 +1783,73 @@
   </div>
 </footer>
 
+  <script>
+
+    // Featured story video -> real player, on click.
+    // The page ships a facade rather than three live Loom embeds; see the
+    // comment on `proof` in build.js for what shipping them cost.
+    (function () {
+      document.querySelectorAll('.video-facade').forEach(function (facade) {
+        facade.addEventListener('click', function () {
+          // Self-hosted recordings: swap in a native player and start it.
+          if (facade.dataset.video) {
+            var vwrap = document.createElement('div');
+            vwrap.className = 'video-embed';
+            var vid = document.createElement('video');
+            vid.src = facade.dataset.video;
+            var still = facade.querySelector('.facade-shot');
+            if (still) vid.poster = still.src;
+            vid.controls = true; vid.playsInline = true; vid.autoplay = true;
+            vwrap.appendChild(vid);
+            facade.replaceWith(vwrap);
+            return;
+          }
+          var wrap = document.createElement('div');
+          wrap.className = 'video-embed video-loading';
+          if (facade.dataset.loomAspect) {
+            wrap.style.paddingBottom = facade.dataset.loomAspect + '%';
+          }
+
+          // Loom's embed is ~250 requests before it paints anything, so hold
+          // the poster up behind a spinner rather than handing over a black
+          // rectangle for several seconds - that reads as a broken video.
+          var shot = facade.querySelector('.facade-shot');
+          if (shot) wrap.appendChild(shot.cloneNode());
+          var spinner = document.createElement('span');
+          spinner.className = 'facade-spinner';
+          spinner.setAttribute('role', 'status');
+          spinner.setAttribute('aria-label', 'Loading video');
+          wrap.appendChild(spinner);
+
+          var frame = document.createElement('iframe');
+          frame.title = 'Client story';
+          frame.allow = 'autoplay; fullscreen';
+          frame.allowFullscreen = true;
+
+          // Drop the stand-ins outright rather than hiding them with a class.
+          // A `:not(.video-loading)` rule would also match the facade, which
+          // carries .video-embed too - that is how this hid every poster on the
+          // page the first time round.
+          var reveal = function () {
+            wrap.classList.remove('video-loading');
+            if (spinner.parentNode) spinner.remove();
+            var held = wrap.querySelector('.facade-shot');
+            if (held) held.remove();
+          };
+          frame.addEventListener('load', reveal);
+          // If load never fires - an ad blocker eating a request, a dropped
+          // connection - show the player anyway rather than spinning forever.
+          setTimeout(reveal, 15000);
+
+          // autoplay: the click WAS the play button, so don't make them press
+          // a second one inside Loom's player.
+          frame.src = 'https://www.loom.com/embed/' + facade.dataset.loom + '?autoplay=1';
+          wrap.appendChild(frame);
+
+          facade.replaceWith(wrap);
+        });
+      });
+    })();
+  </script>
 </body>
 </html>
