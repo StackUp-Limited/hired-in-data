@@ -345,7 +345,7 @@
             <div class="card"><h4>What we focused on</h4><ul><li>Selling the experience he already had, instead of building more Kaggle projects and collecting certificates</li><li>Resume rebuilt: tech stack up front, the soft-skills list cut, every bullet reviewed by someone in his field</li><li>Interview frameworks for the recruiter, behavioural and technical rounds</li></ul></div>
             <div class="card"><h4>Results</h4><ul><li>Offer accepted at Spotify: from about $60K to about $110K, plus stock</li><li>Spotify is the product-first company type he had targeted from the start</li><li>Recruiters told him he stood out for business understanding as well as technical skill</li><li>Went, in his words, &ldquo;from zero to hero&rdquo; on interview loops he had never done before</li></ul></div>
           </div>
-          <div class="proof-row"><div class="video-embed"><video controls playsinline preload="none" poster="/assets/stories/loomposter_avidar.webp"><source src="https://hiredindata.com/assets/video/avidar-testimonial-720p.mp4" type="video/mp4"></video></div></div>
+          <div class="proof-row"><button type="button" class="video-embed video-facade" data-video="https://hiredindata.com/assets/video/avidar-testimonial-720p.mp4"><img class="facade-shot" src="/assets/stories/loomposter_avidar.webp" alt="" loading="lazy" decoding="async"><span class="facade-play" aria-hidden="true"></span><span class="facade-label">Watch Avidar&rsquo;s story</span></button></div>
         </article>
         <article class="story" id="story-shruti">
           
@@ -361,7 +361,7 @@
             <div class="card"><h4>What we focused on</h4><ul><li>A rule: a dollar value on as many resume bullets as possible, with estimates she could explain</li><li>Resume cut down and LinkedIn revamped, then a short three-bullet pitch to a senior engineer on the team, sent within 45 minutes of his post</li><li>Mindset coaching through the videos and calls</li></ul></div>
             <div class="card"><h4>Results</h4><ul><li>Data Engineer II at Amazon: $101K &rarr; $245K</li><li>Recruiters started reaching out, and her cold applications began getting past ATS screens</li><li>Her financial-impact numbers held up when interviewers questioned them</li></ul></div>
           </div>
-          <div class="proof-row"><div class="video-embed"><video controls playsinline preload="none" poster="/assets/stories/loomposter_shruti.webp"><source src="https://hiredindata.com/assets/video/shruti-testimonial-720p.mp4" type="video/mp4"></video></div></div>
+          <div class="proof-row"><button type="button" class="video-embed video-facade" data-video="https://hiredindata.com/assets/video/shruti-testimonial-720p.mp4"><img class="facade-shot" src="/assets/stories/loomposter_shruti.webp" alt="" loading="lazy" decoding="async"><span class="facade-play" aria-hidden="true"></span><span class="facade-label">Watch Shruti&rsquo;s story</span></button></div>
         </article>
         <article class="story" id="story-kesler">
           
@@ -377,7 +377,7 @@
             <div class="card"><h4>What we focused on</h4><ul><li>LinkedIn and resume rebuilt, with a clear target title and his target cities, plus a master resume tailored for each application</li><li>Referrals through the community and an introduction from Egor to a data science manager</li><li>Mock interviews with someone who has hired data scientists, until he was over-prepared</li></ul></div>
             <div class="card"><h4>Results</h4><ul><li>Data Scientist offer in under three months, through the referral Egor set up</li><li>Recruiters started messaging him on LinkedIn, and his cold applications began landing interviews</li><li>Questions from his mocks came up in the real interviews</li><li>In his words, by far one of the best decisions he&rsquo;s made</li></ul></div>
           </div>
-          <div class="proof-row"><div class="video-embed"><video controls playsinline preload="none" poster="/assets/stories/loomposter_kesler.webp"><source src="https://hiredindata.com/assets/video/kesler-testimonial-720p.mp4" type="video/mp4"></video></div></div>
+          <div class="proof-row"><button type="button" class="video-embed video-facade" data-video="https://hiredindata.com/assets/video/kesler-testimonial-720p.mp4"><img class="facade-shot" src="/assets/stories/loomposter_kesler.webp" alt="" loading="lazy" decoding="async"><span class="facade-play" aria-hidden="true"></span><span class="facade-label">Watch Kesler&rsquo;s story</span></button></div>
         </article>
         <article class="story" id="story-bach">
           
@@ -911,5 +911,73 @@
   </script>
 
 
+  <script>
+
+    // Featured story video -> real player, on click.
+    // The page ships a facade rather than three live Loom embeds; see the
+    // comment on `proof` in build.js for what shipping them cost.
+    (function () {
+      document.querySelectorAll('.video-facade').forEach(function (facade) {
+        facade.addEventListener('click', function () {
+          // Self-hosted recordings: swap in a native player and start it.
+          if (facade.dataset.video) {
+            var vwrap = document.createElement('div');
+            vwrap.className = 'video-embed';
+            var vid = document.createElement('video');
+            vid.src = facade.dataset.video;
+            var still = facade.querySelector('.facade-shot');
+            if (still) vid.poster = still.src;
+            vid.controls = true; vid.playsInline = true; vid.autoplay = true;
+            vwrap.appendChild(vid);
+            facade.replaceWith(vwrap);
+            return;
+          }
+          var wrap = document.createElement('div');
+          wrap.className = 'video-embed video-loading';
+          if (facade.dataset.loomAspect) {
+            wrap.style.paddingBottom = facade.dataset.loomAspect + '%';
+          }
+
+          // Loom's embed is ~250 requests before it paints anything, so hold
+          // the poster up behind a spinner rather than handing over a black
+          // rectangle for several seconds - that reads as a broken video.
+          var shot = facade.querySelector('.facade-shot');
+          if (shot) wrap.appendChild(shot.cloneNode());
+          var spinner = document.createElement('span');
+          spinner.className = 'facade-spinner';
+          spinner.setAttribute('role', 'status');
+          spinner.setAttribute('aria-label', 'Loading video');
+          wrap.appendChild(spinner);
+
+          var frame = document.createElement('iframe');
+          frame.title = 'Client story';
+          frame.allow = 'autoplay; fullscreen';
+          frame.allowFullscreen = true;
+
+          // Drop the stand-ins outright rather than hiding them with a class.
+          // A `:not(.video-loading)` rule would also match the facade, which
+          // carries .video-embed too - that is how this hid every poster on the
+          // page the first time round.
+          var reveal = function () {
+            wrap.classList.remove('video-loading');
+            if (spinner.parentNode) spinner.remove();
+            var held = wrap.querySelector('.facade-shot');
+            if (held) held.remove();
+          };
+          frame.addEventListener('load', reveal);
+          // If load never fires - an ad blocker eating a request, a dropped
+          // connection - show the player anyway rather than spinning forever.
+          setTimeout(reveal, 15000);
+
+          // autoplay: the click WAS the play button, so don't make them press
+          // a second one inside Loom's player.
+          frame.src = 'https://www.loom.com/embed/' + facade.dataset.loom + '?autoplay=1';
+          wrap.appendChild(frame);
+
+          facade.replaceWith(wrap);
+        });
+      });
+    })();
+  </script>
 </body>
 </html>
