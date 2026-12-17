@@ -1528,9 +1528,4 @@ body.dialog-open .marquee-track { animation-play-state: paused; }
   .dialog-body .story-hero { flex-direction: column; text-align: center; align-items: center; }
 }
 
-/* "More client wins" wall on the thanks pages: screenshots with a caption. */
-.more-wins { margin-top: 4rem; }
-.more-wins h3 { margin: 0.25rem 0 0.75rem; }
-.more-wins .wingrid { display: block; columns: 2 22rem; column-gap: 1.25rem; margin-top: 1.5rem; }
-.more-wins .wincard { break-inside: avoid; margin-bottom: 1.25rem; }
-.wincard figcaption { padding: 0.7rem 1rem; font-size: 0.88rem; line-height: 1.4; border-top: 1px solid var(--line); color: var(--ink); }
+.story-note { margin: 0.6rem 0 0; font-size: 0.8rem; line-height: 1.45; color: var(--muted); }
