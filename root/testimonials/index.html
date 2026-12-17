@@ -563,6 +563,11 @@
     .story-columns .card h3 { font-size: 0.85rem; }
     .story-columns .card ul { font-size: 1.02rem; line-height: 1.6; }
   }
+  /* ---- more wins wall ---- */
+  .win-wall { columns: 2 22rem; column-gap: 1.5rem; margin-top: 2rem; }
+  .win-tile { break-inside: avoid; margin: 0 0 1.5rem; background: var(--card, #fff); border: 1px solid var(--line, rgba(0,0,0,.1)); border-radius: 10px; overflow: hidden; }
+  .win-tile img { display: block; width: 100%; height: auto; cursor: zoom-in; }
+  .win-tile figcaption { padding: 0.75rem 1rem; font-size: 0.9rem; line-height: 1.4; border-top: 1px solid var(--line, rgba(0,0,0,.1)); }
 </style>
 </head>
 <body>
@@ -865,6 +870,7 @@
       </div>
 
       <div class="proof-row reveal"><button type="button" class="video-embed video-facade" data-video="/assets/video/avidar-testimonial-720p.mp4"><img class="facade-shot" src="/assets/stories/loomposter_avidar.webp" alt="" loading="lazy" decoding="async"><span class="facade-play" aria-hidden="true"></span><span class="facade-label">Watch Avidar&rsquo;s story</span></button></div>
+      <div class="proof-row reveal"><img class="zoomable" src="assets/proof/proof_avidar.webp" alt="Avidar&rsquo;s offer screenshot" loading="lazy" tabindex="0" role="button" onclick="openLightbox(this.src, this.alt)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openLightbox(this.src,this.alt)}"></div>
     </section>
     <section class="story" id="story-shruti">
       <div class="story-hero reveal">
@@ -891,6 +897,7 @@
       </div>
 
       <div class="proof-row reveal"><button type="button" class="video-embed video-facade" data-video="/assets/video/shruti-testimonial-720p.mp4"><img class="facade-shot" src="/assets/stories/loomposter_shruti.webp" alt="" loading="lazy" decoding="async"><span class="facade-play" aria-hidden="true"></span><span class="facade-label">Watch Shruti&rsquo;s story</span></button></div>
+      <div class="proof-row reveal"><img class="zoomable" src="assets/proof/proof_shruti.webp" alt="Shruti&rsquo;s offer screenshot" loading="lazy" tabindex="0" role="button" onclick="openLightbox(this.src, this.alt)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openLightbox(this.src,this.alt)}"></div>
     </section>
     <section class="story" id="story-kesler">
       <div class="story-hero reveal">
@@ -917,6 +924,7 @@
       </div>
 
       <div class="proof-row reveal"><button type="button" class="video-embed video-facade" data-video="/assets/video/kesler-testimonial-720p.mp4"><img class="facade-shot" src="/assets/stories/loomposter_kesler.webp" alt="" loading="lazy" decoding="async"><span class="facade-play" aria-hidden="true"></span><span class="facade-label">Watch Kesler&rsquo;s story</span></button></div>
+      <div class="proof-row reveal"><img class="zoomable" src="assets/proof/proof_kesler.webp" alt="Kesler&rsquo;s offer screenshot" loading="lazy" tabindex="0" role="button" onclick="openLightbox(this.src, this.alt)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openLightbox(this.src,this.alt)}"></div>
     </section>
     <section class="story" id="story-peter">
       <div class="story-hero reveal">
@@ -997,6 +1005,7 @@
       </div>
 
       <div class="proof-row reveal"><button type="button" class="video-embed video-facade" data-loom="018ab08f3e784f8fb6bf074e0487eae2"><img class="facade-shot" src="/assets/stories/loomposter_billy.webp" alt="" loading="lazy" decoding="async"><span class="facade-play" aria-hidden="true"></span><span class="facade-label">Watch Billy&rsquo;s story</span></button></div>
+      <div class="proof-row reveal"><img class="zoomable" src="assets/proof/proof_billy.webp" alt="Billy&rsquo;s offer screenshot" loading="lazy" tabindex="0" role="button" onclick="openLightbox(this.src, this.alt)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openLightbox(this.src,this.alt)}"></div>
     </section>
 
     <section class="story" id="story-bach">
@@ -1107,6 +1116,7 @@
       </div>
 
       <div class="proof-row reveal"><button type="button" class="video-embed video-facade" data-loom="eb75b57e15414828a0a96254e886c628"><img class="facade-shot" src="/assets/stories/loomposter_teresa.webp" alt="" loading="lazy" decoding="async"><span class="facade-play" aria-hidden="true"></span><span class="facade-label">Watch Teresa&rsquo;s story</span></button></div>
+      <div class="proof-row reveal"><img class="zoomable" src="assets/proof/proof_teresa.webp" alt="Teresa&rsquo;s offer screenshot" loading="lazy" tabindex="0" role="button" onclick="openLightbox(this.src, this.alt)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openLightbox(this.src,this.alt)}"></div>
     </section>
 
     <section class="story" id="story-michael">
@@ -1134,6 +1144,7 @@
       </div>
 
       <div class="proof-row reveal"><button type="button" class="video-embed video-facade" data-loom="e4875a570eb847f4b834e5b0133d4337"><img class="facade-shot" src="/assets/stories/loomposter_michael.webp" alt="" loading="lazy" decoding="async"><span class="facade-play" aria-hidden="true"></span><span class="facade-label">Watch Michael&rsquo;s story</span></button></div>
+      <div class="proof-row reveal"><img class="zoomable" src="assets/proof/proof_michael.webp" alt="Michael&rsquo;s offer screenshot" loading="lazy" tabindex="0" role="button" onclick="openLightbox(this.src, this.alt)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openLightbox(this.src,this.alt)}"></div>
     </section>
 
     <section class="story" id="story-islam">
@@ -1161,6 +1172,7 @@
       </div>
 
       <div class="proof-row reveal"><button type="button" class="video-embed video-facade" data-loom="d16052506c9a4068be6c6700de34dc01"><img class="facade-shot" src="/assets/stories/loomposter_islam.webp" alt="" loading="lazy" decoding="async"><span class="facade-play" aria-hidden="true"></span><span class="facade-label">Watch Islam&rsquo;s story</span></button></div>
+      <div class="proof-row reveal"><img class="zoomable" src="assets/proof/proof_islam.webp" alt="Islam&rsquo;s offer screenshot" loading="lazy" tabindex="0" role="button" onclick="openLightbox(this.src, this.alt)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openLightbox(this.src,this.alt)}"></div>
     </section>
 
     <section class="story" id="story-aman">
@@ -1323,6 +1335,7 @@
       </div>
 
       <div class="proof-row reveal"><button type="button" class="video-embed video-facade" data-loom="3333d4aa1062404aa1a06faab3513cf5"><span class="facade-play" aria-hidden="true"></span><span class="facade-label">Watch Atera&rsquo;s story</span></button></div>
+      <div class="proof-row reveal"><img class="zoomable" src="assets/proof/proof_atera.webp" alt="Atera&rsquo;s offer screenshot" loading="lazy" tabindex="0" role="button" onclick="openLightbox(this.src, this.alt)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openLightbox(this.src,this.alt)}"></div>
     </section>
 
     <section class="story" id="story-abrar">
@@ -1704,6 +1717,48 @@
       </div>
 
       
+    </section>
+
+
+    <section class="story more-wins" id="more-wins">
+      <div class="kicker">More client wins</div>
+      <h2>More offers, in their own words</h2>
+      <p class="lede">Not everyone has a full write-up yet. Here are more Hired in Data clients sharing the offers they landed. Click any screenshot to read it.</p>
+      <div class="win-wall reveal">
+        <figure class="win-tile"><img class="zoomable" src="assets/proof/proof_antarika.webp" alt="Antarika&rsquo;s offer screenshot" loading="lazy" tabindex="0" role="button" onclick="openLightbox(this.src, this.alt)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openLightbox(this.src,this.alt)}">
+          <figcaption><strong>Antarika</strong> &middot; Senior Manager, Insights &amp; Analytics at Visa</figcaption>
+        </figure>
+        <figure class="win-tile"><img class="zoomable" src="assets/proof/proof_shan.webp" alt="Shan&rsquo;s offer screenshot" loading="lazy" tabindex="0" role="button" onclick="openLightbox(this.src, this.alt)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openLightbox(this.src,this.alt)}">
+          <figcaption><strong>Shan</strong> &middot; TikTok Shop offer: $250K base, $341K total</figcaption>
+        </figure>
+        <figure class="win-tile"><img class="zoomable" src="assets/proof/proof_irina.webp" alt="Irina&rsquo;s offer screenshot" loading="lazy" tabindex="0" role="button" onclick="openLightbox(this.src, this.alt)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openLightbox(this.src,this.alt)}">
+          <figcaption><strong>Irina</strong> &middot; Manhattan offer: $220K base plus ~$100K stock a year</figcaption>
+        </figure>
+        <figure class="win-tile"><img class="zoomable" src="assets/proof/proof_sarath.webp" alt="Sarath&rsquo;s offer screenshot" loading="lazy" tabindex="0" role="button" onclick="openLightbox(this.src, this.alt)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openLightbox(this.src,this.alt)}">
+          <figcaption><strong>Sarath</strong> &middot; Negotiated a higher salary and joined TikTok</figcaption>
+        </figure>
+        <figure class="win-tile"><img class="zoomable" src="assets/proof/proof_sheetal.webp" alt="Sheetal&rsquo;s offer screenshot" loading="lazy" tabindex="0" role="button" onclick="openLightbox(this.src, this.alt)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openLightbox(this.src,this.alt)}">
+          <figcaption><strong>Sheetal</strong> &middot; Senior Data Analyst offer</figcaption>
+        </figure>
+        <figure class="win-tile"><img class="zoomable" src="assets/proof/proof_mohud.webp" alt="Mohud&rsquo;s offer screenshot" loading="lazy" tabindex="0" role="button" onclick="openLightbox(this.src, this.alt)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openLightbox(this.src,this.alt)}">
+          <figcaption><strong>Mohud</strong> &middot; Machine learning offer with 7 months of experience</figcaption>
+        </figure>
+        <figure class="win-tile"><img class="zoomable" src="assets/proof/proof_madeline.webp" alt="Madeline&rsquo;s offer screenshot" loading="lazy" tabindex="0" role="button" onclick="openLightbox(this.src, this.alt)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openLightbox(this.src,this.alt)}">
+          <figcaption><strong>Madeline</strong> &middot; Data &amp; Analytics Engineer at a health tech company</figcaption>
+        </figure>
+        <figure class="win-tile"><img class="zoomable" src="assets/proof/proof_callum.webp" alt="Callum&rsquo;s offer screenshot" loading="lazy" tabindex="0" role="button" onclick="openLightbox(this.src, this.alt)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openLightbox(this.src,this.alt)}">
+          <figcaption><strong>Callum</strong> &middot; Landed a Data Scientist job</figcaption>
+        </figure>
+        <figure class="win-tile"><img class="zoomable" src="assets/proof/proof_sarah.webp" alt="Sarah&rsquo;s offer screenshot" loading="lazy" tabindex="0" role="button" onclick="openLightbox(this.src, this.alt)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openLightbox(this.src,this.alt)}">
+          <figcaption><strong>Sarah</strong> &middot; Monitoring &amp; Evaluation role at a human rights non-profit</figcaption>
+        </figure>
+        <figure class="win-tile"><img class="zoomable" src="assets/proof/proof_olena.webp" alt="Olena&rsquo;s offer screenshot" loading="lazy" tabindex="0" role="button" onclick="openLightbox(this.src, this.alt)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openLightbox(this.src,this.alt)}">
+          <figcaption><strong>Olena</strong> &middot; Offer accepted after a pre-job training programme</figcaption>
+        </figure>
+        <figure class="win-tile"><img class="zoomable" src="assets/proof/proof_alok.webp" alt="Alok&rsquo;s offer screenshot" loading="lazy" tabindex="0" role="button" onclick="openLightbox(this.src, this.alt)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openLightbox(this.src,this.alt)}">
+          <figcaption><strong>Alok</strong> &middot; Verbal offer from the hiring manager at Internet Brands</figcaption>
+        </figure>
+      </div>
     </section>
 
     </div>
