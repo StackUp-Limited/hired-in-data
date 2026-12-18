@@ -860,28 +860,28 @@
         
       </button>
 
-      <button class="story-card" style="--i:35" data-target="story-aman" onclick="jumpTo('story-aman')">
-        <div class="avatar-fallback">AM</div>
-        <div class="card-stat">$295K TC</div>
-        <div class="card-name">Aman</div>
-        <div class="card-micro">Aman Landed a $295K Senior Data Scientist Role at Meta</div>
-        <div class="card-badge badge-experienced">Experienced</div>
-      </button>
-
-      <button class="story-card" style="--i:36" data-target="story-shikha" onclick="jumpTo('story-shikha')">
-        <div class="avatar-fallback">SH</div>
+      <button class="story-card" style="--i:35" data-target="story-shikha" onclick="jumpTo('story-shikha')">
+        <img src="assets/cropped/headshot_shikha.png" alt="Shikha" loading="lazy">
         <div class="card-stat">3 offers in Barcelona</div>
         <div class="card-name">Shikha</div>
         <div class="card-micro">Shikha Landed a Senior Data Engineer Role in Barcelona Through a Referral</div>
         <div class="card-badge badge-experienced">Experienced</div>
       </button>
 
-      <button class="story-card" style="--i:37" data-target="story-agrima" onclick="jumpTo('story-agrima')">
-        <div class="avatar-fallback">AG</div>
+      <button class="story-card" style="--i:36" data-target="story-agrima" onclick="jumpTo('story-agrima')">
+        <img src="assets/cropped/headshot_agrima.png" alt="Agrima" loading="lazy">
         <div class="card-stat">$150K @ Microsoft</div>
         <div class="card-name">Agrima</div>
         <div class="card-micro">Agrima Went From a PhD to a $150K Applied Scientist Role at Microsoft in Under 2 Months</div>
         <div class="card-badge badge-transitions">Transition</div>
+      </button>
+
+      <button class="story-card" style="--i:37" data-target="story-aman" onclick="jumpTo('story-aman')">
+        <div class="avatar-fallback">AM</div>
+        <div class="card-stat">$295K TC</div>
+        <div class="card-name">Aman</div>
+        <div class="card-micro">Aman Landed a $295K Senior Data Scientist Role at Meta</div>
+        <div class="card-badge badge-experienced">Experienced</div>
       </button>
 
       <button class="story-card" style="--i:38" data-target="story-shan" onclick="jumpTo('story-shan')">
@@ -1820,35 +1820,9 @@
 
       <div class="proof-row reveal"><img class="zoomable" src="assets/proof/proof_alok.webp" alt="Alok&rsquo;s offer screenshot" loading="lazy" tabindex="0" role="button" onclick="openLightbox(this.src, this.alt)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openLightbox(this.src,this.alt)}"></div>
     </section>
-    <section class="story" id="story-aman">
-      <div class="story-hero reveal">
-        <div class="hero-photo avatar-fallback">AM</div>
-        <div class="hero-text">
-          <div class="kicker">Client Story: Aman</div>
-          <h2>From Uncertainty to $295K at FAANG: How Aman Landed a Senior Data Scientist Role at Meta</h2>
-        </div>
-      </div>
-
-      <div class="three-col reveal">
-        <div class="card card-challenges">
-          <h3>Aman's challenges</h3>
-          <ul><li>Unclear expectations for different interview rounds</li><li>Struggling with product analytics questions</li><li>No structured approach for statistical prep, and not enough time to figure it out</li></ul>
-        </div>
-        <div class="card card-focus">
-          <h3>What we focused on</h3>
-          <ul><li>Mock product analytics interviews using real FAANG-level questions and frameworks</li><li>Mastering core statistical concepts to answer with confidence</li><li>Step-by-step salary negotiation, down to the exact words to use</li></ul>
-        </div>
-        <div class="card card-results">
-          <h3>Results</h3>
-          <ul><li>2 offers: Meta &amp; DoorDash</li><li>Negotiated an extra $30K in stock + $25K signing bonus</li><li>Final TC: $295K</li></ul>
-        </div>
-      </div>
-
-      <div class="proof-row reveal"><img class="zoomable" src="assets/cropped/screenshot_aman.png" alt="Aman's testimonial screenshot" loading="lazy" tabindex="0" role="button" onclick="openLightbox(this.src, this.alt)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openLightbox(this.src,this.alt)}"></div>
-    </section>
     <section class="story" id="story-shikha">
       <div class="story-hero reveal">
-        <div class="hero-photo avatar-fallback">SH</div>
+        <img class="hero-photo" src="assets/cropped/headshot_shikha.png" alt="Shikha">
         <div class="hero-text">
           <div class="kicker">Client Story: Shikha</div>
           <h2>From Losing Her Job to 3 Offers in Barcelona: How Shikha Landed a Senior Data Engineer Role Through a Referral</h2>
@@ -1874,7 +1848,7 @@
     </section>
     <section class="story" id="story-agrima">
       <div class="story-hero reveal">
-        <div class="hero-photo avatar-fallback">AG</div>
+        <img class="hero-photo" src="assets/cropped/headshot_agrima.png" alt="Agrima">
         <div class="hero-text">
           <div class="kicker">Client Story: Agrima</div>
           <h2>From a PhD and Throwing Resumes Into the Void to a $150K Applied Scientist Role at Microsoft</h2>
@@ -1897,6 +1871,32 @@
       </div>
 
       
+    </section>
+    <section class="story" id="story-aman">
+      <div class="story-hero reveal">
+        <div class="hero-photo avatar-fallback">AM</div>
+        <div class="hero-text">
+          <div class="kicker">Client Story: Aman</div>
+          <h2>From Uncertainty to $295K at FAANG: How Aman Landed a Senior Data Scientist Role at Meta</h2>
+        </div>
+      </div>
+
+      <div class="three-col reveal">
+        <div class="card card-challenges">
+          <h3>Aman's challenges</h3>
+          <ul><li>Unclear expectations for different interview rounds</li><li>Struggling with product analytics questions</li><li>No structured approach for statistical prep, and not enough time to figure it out</li></ul>
+        </div>
+        <div class="card card-focus">
+          <h3>What we focused on</h3>
+          <ul><li>Mock product analytics interviews using real FAANG-level questions and frameworks</li><li>Mastering core statistical concepts to answer with confidence</li><li>Step-by-step salary negotiation, down to the exact words to use</li></ul>
+        </div>
+        <div class="card card-results">
+          <h3>Results</h3>
+          <ul><li>2 offers: Meta &amp; DoorDash</li><li>Negotiated an extra $30K in stock + $25K signing bonus</li><li>Final TC: $295K</li></ul>
+        </div>
+      </div>
+
+      <div class="proof-row reveal"><img class="zoomable" src="assets/cropped/screenshot_aman.png" alt="Aman's testimonial screenshot" loading="lazy" tabindex="0" role="button" onclick="openLightbox(this.src, this.alt)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openLightbox(this.src,this.alt)}"></div>
     </section>
     <section class="story" id="story-shan">
       <div class="story-hero reveal">
