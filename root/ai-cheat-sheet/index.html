@@ -252,7 +252,8 @@ footer{text-align:center; color:var(--text-muted); font-size:13px; margin-top:40
 (function () {
   'use strict';
 
-  var SHEET_URL = '/ai-cheat-sheet/sheet/';
+  var KIT_FORM_URL = 'https://app.kit.com/forms/10360607/subscriptions';
+  var THANKS_URL = '/check-your-inbox/?lm=ai-cheat-sheet';
 
   // Both forms (hero + closing) share one handler. Each lives inside an
   // .optin-block alongside its own .err element, so state stays scoped to the
@@ -304,36 +305,24 @@ footer{text-align:center; color:var(--text-muted); font-size:13px; margin-top:40
 
       setLoading(true);
 
-      fetch('/api/subscribe', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          magnet: 'ai-cheat-sheet',
-          first_name: name,
-          email: email,
-          company: honeypot.value,
-          trakyo_id: (window.hidParams && window.hidParams() && window.hidParams().get('trakyo_id')) || '',
-          utm: (function () { var o = {}, p = window.hidParams && window.hidParams(); if (p) ['utm_source','utm_medium','utm_campaign','utm_content','utm_term'].forEach(function (k) { if (p.get(k)) o[k] = p.get(k); }); return o; })()
-        })
-      })
+      // Same flow as every other lead magnet: post straight to the Kit form
+      // (Kit sends Mandy's confirmation email; confirming opens the resource),
+      // then show the check-your-inbox page.
+      if (honeypot.value) { window.location.href = THANKS_URL; return; }
+      var fd = new FormData();
+      fd.append('fields[first_name]', name);
+      fd.append('email_address', email);
+      var p = window.hidParams && window.hidParams();
+      if (p && p.get('trakyo_id')) fd.append('trakyo_id', p.get('trakyo_id'));
+
+      fetch(KIT_FORM_URL, { method: 'POST', body: fd, headers: { Accept: 'application/json' } })
         .then(function (res) {
-          return res.json().catch(function () { return {}; }).then(function (data) {
-            return { ok: res.ok, data: data };
-          });
-        })
-        .then(function (result) {
-          if (!result.ok) {
-            setLoading(false);
-            showError(result.data.error || 'Something went wrong. Please try again.');
-            return;
-          }
-          // Capture succeeded - hand over the sheet immediately rather than
-          // making them wait on the email.
-          window.location.href = window.hidForward ? window.hidForward(SHEET_URL) : SHEET_URL;
+          if (!res.ok) throw new Error('Kit ' + res.status);
+          window.location.href = window.hidForward ? window.hidForward(THANKS_URL) : THANKS_URL;
         })
         .catch(function () {
           setLoading(false);
-          showError('Could not reach the server. Please check your connection and try again.');
+          showError('Something went wrong. Please check your email address and try again.');
         });
     });
   });
