@@ -1,0 +1,36 @@
+{
+ "cleanUrls": true,
+ "trailingSlash": true,
+ "rewrites": [
+  {
+   "source": "/",
+   "has": [
+    {
+     "type": "host",
+     "value": "skills.hiredindata.com"
+    }
+   ],
+   "destination": "/skills/"
+  },
+  {
+   "source": "/",
+   "has": [
+    {
+     "type": "host",
+     "value": "cheatsheet.hiredindata.com"
+    }
+   ],
+   "destination": "/cheatsheet/"
+  },
+  {
+   "source": "/",
+   "has": [
+    {
+     "type": "host",
+     "value": "network.hiredindata.com"
+    }
+   ],
+   "destination": "/network/"
+  }
+ ]
+}
