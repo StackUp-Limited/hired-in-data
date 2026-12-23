@@ -5,7 +5,7 @@
 | `root/` | hiredindata.com: /testimonials, lead magnets, /scholarship, `api/` form handlers. The homepage and /thanks redirect to mandy.hiredindata.com (see `root/vercel.json`). | hiredindata-root |
 | `mandy/` | mandy.hiredindata.com | hiredindata-mandy |
 | `egor/` | egor.hiredindata.com, egorhowell.com (workshop.egorhowell.com redirects to the webinar) | hiredindata-egor |
-| `mandy-lead-magnets/` | skills., cheatsheet. and network.hiredindata.com (Mandy's lead magnets; `vercel.json` routes each subdomain to its folder) | mandy-lead-magnets |
+| `mandy-lead-magnets/` | skills., cheatsheet., network., negotiation. and research.hiredindata.com (Mandy's lead magnets; `vercel.json` routes each subdomain to its folder) | mandy-lead-magnets |
 
 Static HTML, no build step. Each Vercel project points at this repo with its Root Directory set to the matching folder, so pushing to `main` redeploys all of them.
 
@@ -24,6 +24,8 @@ Every lead magnet works the same way, with no Zapier or Funnelr: the opt-in page
 | skills.hiredindata.com | 10360456 |
 | cheatsheet.hiredindata.com | 10360469 |
 | network.hiredindata.com | 10360472 |
+| negotiation.hiredindata.com (resource: /playbook/) | 10374157 |
+| research.hiredindata.com (resource: /guide/) | 10374158 |
 | hiredindata.com/faang-cheat-sheet | 10360589 |
 | hiredindata.com/real-interview-questions | 10360595 |
 | hiredindata.com/unicorn-cheat-sheet | 10360603 |

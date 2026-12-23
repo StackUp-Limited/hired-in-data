@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <!-- Trakyo -->
+  <script src="https://go.hiredindata.com/api/js/latest.js"></script>
+  <script src="/hid-params.js"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The 60-Minute Company Research Guide | Hired in Data</title>
+<meta name="description" content="Find and rank your 10 dream companies in one focused hour.">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header class="top"><div class="wrap"><a class="logo" href="https://hiredindata.com">Hired<span>in</span>Data</a></div></header>
+
+<section class="hero">
+  <div class="wrap" style="max-width:980px">
+    <span class="label">Free guide</span>
+    <h1>Find your 10 dream companies<em>in 60 minutes</em></h1>
+    <p>A focused hour that replaces 100 random applications. Build a shortlist, score each company, and rank your top 10.</p>
+  </div>
+</section>
+
+<main class="wrap">
+
+  <section class="card optin" id="get" aria-labelledby="get-heading">
+    <h2 id="get-heading">Where should I send the guide?</h2>
+    <p>Enter your name and email, confirm from your inbox, and it opens straight away.</p>
+    <form id="optin" action="https://app.kit.com/forms/10374158/subscriptions" method="post">
+      <label for="name" style="position:absolute;left:-9999px">First name</label>
+      <input id="name" type="text" name="fields[first_name]" placeholder="First name" autocomplete="given-name" required>
+      <label for="email" style="position:absolute;left:-9999px">Email address</label>
+      <input id="email" type="email" name="email_address" placeholder="you@email.com" autocomplete="email" required>
+      <button type="submit">Send Me The Guide!</button>
+    </form>
+    <p class="error" id="err" role="alert">Something went wrong. Please try again.</p>
+    <p class="fine">No spam. Unsubscribe any time.</p>
+  </section>
+
+  <section class="section">
+    <div class="card about">
+      <img src="/assets/mandy-liu.webp" alt="Mandy Liu" width="200" height="260" loading="eager">
+      <div>
+        <p class="me">Hi, I&#x27;m Mandy Liu! I&#x27;m an ex-Meta Data Scientist who now coaches data pros to land top jobs and boost their salaries by up to $150K.</p>
+        <h3>What you&#x27;ll get in this guide</h3>
+        <ul class="ticks">
+      <li>Copy-ready AI prompts that surface strong employers you've never heard of</li>
+      <li>The quick Reddit search that tells you what a company is really like to work at</li>
+      <li>How to tell a company that's expanding from one about to freeze hiring</li>
+      <li>A 10-minute emergency version for when you interview tomorrow</li>
+      <li>The exact spreadsheet columns to track, so you end with a ranked top 10</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="final">
+    <a class="btn" href="#get">Send Me The Guide!</a>
+  </section>
+
+</main>
+
+<footer>&copy; <span id="yr">2026</span> Hired in Data</footer>
+
+<script src="/optin.js"></script>
+</body>
+</html>

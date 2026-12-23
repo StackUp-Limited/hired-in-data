@@ -31,6 +31,26 @@
     }
    ],
    "destination": "/network/"
+  },
+  {
+   "source": "/",
+   "has": [
+    {
+     "type": "host",
+     "value": "negotiation.hiredindata.com"
+    }
+   ],
+   "destination": "/negotiation/"
+  },
+  {
+   "source": "/",
+   "has": [
+    {
+     "type": "host",
+     "value": "research.hiredindata.com"
+    }
+   ],
+   "destination": "/research/"
   }
  ]
 }

@@ -11,7 +11,7 @@ The pages only change when the count is ABOVE the floor (70). The shown
 number never goes down: if the pages already say a higher number, they stay.
 
 Only these exact spots are touched (everything else is left alone):
-  every .html under hired-in-data/{root,egor,mandy}/ (main pages, /scholarship,
+  every .html under hired-in-data/{root,egor,mandy,mandy-lead-magnets}/ (main pages, /scholarship,
   Mandy's lead magnets)
     - <div class="stat-value">N+</div>   (directly above the "...placed" label)
     - <h2>N+ placed. Here's a few.</h2>
@@ -57,7 +57,7 @@ def main():
     args = [a for a in sys.argv[1:] if a != "--dry-run"]
     dry = "--dry-run" in sys.argv
     xlsx, hid, webinar = args
-    files = sorted(f for d in ("root", "egor", "mandy") for f in (Path(hid) / d).rglob("*.html"))
+    files = sorted(f for d in ("root", "egor", "mandy", "mandy-lead-magnets") for f in (Path(hid) / d).rglob("*.html"))
     files.append(Path(webinar) / "index.html")
 
     count = count_placed(xlsx)
