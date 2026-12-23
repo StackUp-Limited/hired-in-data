@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<!-- Trakyo -->
+<script src="https://go.hiredindata.com/api/js/latest.js"></script>
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The 60-Minute Company Research Guide | Hired in Data</title>
+<meta name="description" content="Find and rank your 10 dream companies in one hour. A free research guide from Mandy Liu, ex-Meta Data Scientist.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --yellow:#8ABFEC; --yellow-hover:#8ABFEC; --dark:#293565; --dark-mid:#1C2448;
+  --cream:#FFFBEA; --red:#d4174a; --orange:#e87c1e; --green:#2eac4a;
+  --text:#1C2448; --text-light:#3D4566; --text-muted:#6B7290; --border:#EFE8CF;
+  --radius:10px;
+}
+body{
+  font-family:'Inter',system-ui,-apple-system,sans-serif;
+  font-size:16px; line-height:1.6; color:var(--text); background:var(--cream);
+  -webkit-font-smoothing:antialiased;
+}
+h1,h2,h3{font-family:'Inter',sans-serif; line-height:1.3}
+.sheet{max-width:820px; margin:0 auto; padding:0 24px 80px}
+
+/* ---------- Cover ---------- */
+.cover{padding:64px 0 40px; border-bottom:3px solid var(--dark)}
+.kicker{
+  display:inline-block; background:var(--yellow); color:var(--dark);
+  font-size:12px; font-weight:600; letter-spacing:.12em; text-transform:uppercase;
+  padding:6px 12px; border-radius:var(--radius); margin-bottom:20px;
+}
+h1{font-size:clamp(32px,5.5vw,48px); font-weight:900; color:var(--dark); margin-bottom:16px}
+.sub{font-size:18px; color:var(--text-light); max-width:60ch}
+.byline{margin-top:24px; font-size:14px; color:var(--text-muted)}
+.byline strong{color:var(--dark-mid)}
+
+/* ---------- Sections ---------- */
+section{padding-top:48px}
+.step{display:flex; align-items:center; gap:12px; margin-bottom:8px}
+.step-num{
+  flex:none; width:32px; height:32px; border-radius:50%;
+  background:var(--dark); color:var(--yellow);
+  font-family:'Inter',sans-serif; font-size:15px; font-weight:700;
+  display:flex; align-items:center; justify-content:center;
+}
+.step-time{
+  margin-left:auto; flex:none; background:var(--dark); color:var(--yellow);
+  font-size:12px; font-weight:600; letter-spacing:.04em; padding:5px 11px; border-radius:20px;
+}
+h2{font-size:26px; font-weight:700; color:var(--dark)}
+.lede{color:var(--text-light); margin:12px 0 24px; max-width:62ch}
+h3{font-size:17px; font-weight:700; color:var(--dark); margin:28px 0 12px}
+
+/* ---------- Why-this-works pull ---------- */
+.pull{
+  border-left:4px solid var(--yellow-hover); background:#fff;
+  padding:20px 24px; margin:24px 0; border-radius:0 var(--radius) var(--radius) 0;
+}
+.pull p{font-family:'Inter',sans-serif; font-size:18px; color:var(--dark); line-height:1.6}
+.pull p + p{margin-top:10px}
+
+/* ---------- The plan (time budget) ---------- */
+.plan{display:grid; gap:10px; margin:22px 0}
+.plan-row{
+  display:grid; grid-template-columns:64px 1fr; align-items:center; gap:16px;
+  background:#fff; border:1px solid var(--border); border-radius:var(--radius); padding:14px 18px;
+}
+.plan-row .t{
+  font-family:'Inter',sans-serif; font-weight:900; font-size:15px; color:var(--dark);
+  text-align:center; background:var(--yellow); border-radius:var(--radius); padding:8px 4px;
+}
+.plan-row .l{font-size:15px; color:var(--dark-mid)}
+.plan-row .l strong{color:var(--dark)}
+
+/* ---------- Source cards ---------- */
+.menu{display:grid; grid-template-columns:repeat(2,1fr); gap:12px; margin:20px 0}
+@media(max-width:640px){.menu{grid-template-columns:1fr}}
+.menu-item{background:#fff; border:1px solid var(--border); border-radius:var(--radius); padding:18px}
+.menu-item h4{font-size:15px; font-weight:600; color:var(--dark); margin-bottom:8px}
+.menu-item ul{list-style:none; font-size:13.5px; color:var(--text-light)}
+.menu-item li{padding-left:16px; position:relative; margin-bottom:4px}
+.menu-item li::before{content:"\2192"; position:absolute; left:0; color:var(--yellow-hover); font-weight:700}
+.menu-item p{font-size:13.5px; color:var(--text-light)}
+
+/* ---------- Copy-ready AI prompt ---------- */
+.prompt{background:#fff; border:1px solid var(--border); border-left:4px solid var(--dark); border-radius:0 var(--radius) var(--radius) 0; padding:18px 20px; margin:16px 0}
+.prompt .plabel{display:flex; align-items:center; gap:8px; font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:.08em; color:var(--text-muted); margin-bottom:12px}
+.prompt .plabel::before{content:""; width:8px; height:8px; border-radius:50%; background:var(--yellow-hover)}
+.prompt pre{
+  font-family:'SFMono-Regular',ui-monospace,Menlo,Consolas,monospace; font-size:13px; line-height:1.65;
+  color:var(--dark-mid); white-space:pre-wrap; word-wrap:break-word;
+}
+.prompt .fill{color:var(--red); font-weight:600}
+
+/* ---------- Growth tiers ---------- */
+.tiers{display:grid; grid-template-columns:repeat(3,1fr); gap:14px; margin:20px 0}
+@media(max-width:640px){.tiers{grid-template-columns:1fr}}
+.tier{background:#fff; border:1px solid var(--border); border-radius:var(--radius); padding:18px}
+.tier.strong{border-top:4px solid var(--green)}
+.tier.grow{border-top:4px solid var(--orange)}
+.tier.stable{border-top:4px solid var(--text-muted)}
+.tier .label{font-size:12px; font-weight:700; text-transform:uppercase; letter-spacing:.06em; margin-bottom:10px}
+.tier.strong .label{color:var(--green)}
+.tier.grow .label{color:var(--orange)}
+.tier.stable .label{color:var(--text-muted)}
+.tier .n{font-family:'Inter',sans-serif; font-weight:900; font-size:22px; color:var(--dark); margin-bottom:6px}
+.tier p{font-size:13px; color:var(--text-light); line-height:1.6}
+
+/* ---------- Numbered how-to ---------- */
+.howto{list-style:none; counter-reset:s; margin:16px 0}
+.howto li{position:relative; padding:8px 0 8px 34px; font-size:15px; border-bottom:1px solid var(--border)}
+.howto li:last-child{border-bottom:none}
+.howto li::before{counter-increment:s; content:counter(s); position:absolute; left:0; top:8px; width:22px; height:22px; background:var(--dark); color:var(--yellow); border-radius:50%; font-size:12px; font-weight:700; display:flex; align-items:center; justify-content:center; font-family:'Inter',sans-serif}
+
+/* ---------- Emergency (dark) box ---------- */
+.example{background:var(--dark); color:#fff; border-radius:var(--radius); padding:24px 26px; margin:16px 0; font-size:15px; line-height:1.8}
+.example h3{color:#fff; margin:0 0 6px}
+.example .tag{display:inline-block; background:var(--yellow); color:var(--dark); font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:.08em; padding:2px 7px; border-radius:3px; margin-left:6px; vertical-align:middle}
+.example ul{list-style:none; margin-top:10px}
+.example li{padding-left:20px; position:relative; margin-bottom:6px; color:#e8e8e8}
+.example li::before{content:"\2192"; position:absolute; left:0; color:var(--yellow)}
+.example li .min{color:var(--yellow); font-weight:700}
+
+/* ---------- Checklist ---------- */
+.checklist{background:#fff; border:2px solid var(--dark); border-radius:var(--radius); padding:28px 30px; margin-top:24px}
+.checklist h3{margin-top:0}
+.checklist ul{list-style:none}
+.checklist li{padding:11px 0 11px 34px; position:relative; border-bottom:1px solid var(--border); font-size:15px}
+.checklist li:last-child{border-bottom:none}
+.checklist li::before{content:""; position:absolute; left:0; top:14px; width:18px; height:18px; border:2px solid var(--dark); border-radius:3px}
+.note{font-size:13px; color:var(--text-muted); margin-top:12px; font-style:italic}
+
+/* ---------- Closing ---------- */
+.cta{background:var(--yellow); border-radius:var(--radius); padding:36px 32px; margin-top:56px; text-align:center}
+.cta h2{margin-bottom:12px}
+.cta p{color:var(--dark-mid); max-width:52ch; margin:0 auto}
+.cta p + p{margin-top:12px}
+footer{text-align:center; color:var(--text-muted); font-size:13px; margin-top:40px}
+
+
+@media print{
+  body{background:#fff; font-size:11pt}
+  .sheet{max-width:100%; padding:0}
+  .cover{padding-top:0}
+  section{page-break-inside:avoid; padding-top:28px}
+  .cta{background:none; border:2px solid var(--dark)}
+  .checklist,.example,.menu-item,.tier,.plan-row,.prompt{box-shadow:none}
+}
+
+/* ---------- Hired in Data bar (matches /style.css) ---------- */
+.top{background:#293565}
+.top .in{max-width:820px; margin:0 auto; padding:0 24px; height:60px; display:flex; align-items:center}
+.logo{color:#fff; font-weight:800; font-size:18px; letter-spacing:-.02em; text-decoration:none}
+.logo span{color:#8ABFEC}
+@media print{.top{display:none}}
+</style>
+</head>
+<body>
+<header class="top"><div class="in"><a class="logo" href="https://hiredindata.com">Hired<span>in</span>Data</a></div></header>
+<div class="sheet">
+
+  <header class="cover">
+    <span class="kicker">Free Company Research Guide</span>
+    <h1>Find your 10 dream companies in 60 minutes.</h1>
+    <p class="sub">A focused hour that replaces 100 random applications. Build a shortlist, score each company on culture and growth, and rank your top 10 - so every application you send is aimed.</p>
+    <p class="byline">From <strong>Mandy Liu</strong> - ex-Meta Data Scientist, co-founder of Hired in Data. 70+ data professionals placed, averaging a $46K salary increase.</p>
+  </header>
+
+  <section style="padding-top:40px">
+    <div class="pull">
+      <p>Targeted applications to well-researched companies get 3 to 5 times higher response rates than generic ones.</p>
+      <p>This hour is how you earn that multiplier. You invest your time where it actually moves the needle, instead of spreading it thin across a hundred job posts.</p>
+    </div>
+
+    <h3>The hour, mapped</h3>
+    <div class="plan">
+      <div class="plan-row"><div class="t">15 min</div><div class="l"><strong>Build a longlist</strong> of 15 to 20 companies</div></div>
+      <div class="plan-row"><div class="t">15 min</div><div class="l"><strong>Score the culture</strong> using Glassdoor, Blind and Reddit</div></div>
+      <div class="plan-row"><div class="t">15 min</div><div class="l"><strong>Score the business outlook</strong> - growing, or coasting?</div></div>
+      <div class="plan-row"><div class="t">10 min</div><div class="l"><strong>Rank your top 10</strong> and cut the rest</div></div>
+      <div class="plan-row"><div class="t">5 min</div><div class="l"><strong>Set job alerts</strong> so new roles come to you</div></div>
+    </div>
+    <p class="note">Keep everything in one simple spreadsheet: company, one-line description, size, location, culture score, outlook. That sheet is the whole deliverable.</p>
+  </section>
+
+  <section>
+    <div class="step"><span class="step-num">1</span><h2>Build the longlist</h2><span class="step-time">15 min</span></div>
+    <p class="lede">Three passes, five minutes each. Aim for 15 to 20 names. You will cut this down later, so cast wide now.</p>
+
+    <div class="menu">
+      <div class="menu-item">
+        <h4>Start with what you know</h4>
+        <ul>
+          <li>5 to 10 companies you already admire</li>
+          <li>Competitors of your current or past employer</li>
+          <li>Places where friends or ex-colleagues are happy</li>
+        </ul>
+      </div>
+      <div class="menu-item">
+        <h4>Expand your horizons</h4>
+        <ul>
+          <li>Google "[your role] best companies to work for"</li>
+          <li>Google "[your city] [your industry] growing companies"</li>
+          <li>Note firms with multiple open roles on job boards</li>
+          <li>Skim Glassdoor's "Best Places to Work" for your field</li>
+        </ul>
+      </div>
+    </div>
+
+    <h3>Find the hidden gems with AI</h3>
+    <p class="lede">The best-fit employer is often a company you have never heard of. Let AI surface the ones that are not household names.</p>
+
+    <div class="prompt">
+      <div class="plabel">Copy-ready prompt - hidden gems</div>
+      <pre>I'm looking for promising companies in <span class="fill">[your industry]</span> that match these criteria:
+- Located in <span class="fill">[your location]</span> or remote-friendly
+- Company size: <span class="fill">[startup, mid-size, or enterprise]</span>
+- Known for <span class="fill">[2-3 things important to you: innovation, work-life balance, career growth]</span>
+
+Please suggest 10-15 companies that might not be household names but would be great places to work for someone with my background in <span class="fill">[your role]</span>. For each, give a 1-2 sentence description of what they do and why they're interesting.</pre>
+    </div>
+
+    <div class="prompt">
+      <div class="plabel">Copy-ready prompt - deep research list</div>
+      <pre>I'm a <span class="fill">[role]</span> with <span class="fill">[years]</span> years in <span class="fill">[industry]</span>. My top skills are <span class="fill">[skill 1-4]</span>. I prefer these subsectors: <span class="fill">[subsector 1, 2]</span> in <span class="fill">[location]</span>.
+
+Give me 20 companies that are headquartered in or operating in my location, range from small to large, and value <span class="fill">[value 1-4]</span>. For each, include: company name, industry segment, approximate employee size, headquarters location, and a 1-sentence description.
+
+Also include 2-3 unexpected "hidden gems" that fit my background but aren't the obvious choices.</pre>
+    </div>
+    <p class="note">Ask the AI to output the list as CSV columns and you can paste it straight into your spreadsheet.</p>
+  </section>
+
+  <section>
+    <div class="step"><span class="step-num">2</span><h2>Score the culture</h2><span class="step-time">15 min</span></div>
+    <p class="lede">Three sources tell you the truth ratings pages hide. Give each company a quick culture score from 1 to 5.</p>
+
+    <div class="menu">
+      <div class="menu-item"><h4>Glassdoor</h4><p>The most structured data - category ratings, pros and cons, and enough review volume to spot patterns. Your strongest single source.</p></div>
+      <div class="menu-item"><h4>Blind</h4><p>Anonymous but employee-verified. Best for the candid stuff: real pay, management problems, and what the day-to-day is actually like.</p></div>
+      <div class="menu-item"><h4>Reddit</h4><p>Conversational and nuanced. Follow-up questions and debates give you context that a static star rating never will.</p></div>
+    </div>
+
+    <h3>The 60-second Reddit search</h3>
+    <ol class="howto">
+      <li>Search the company name in quotes, e.g. "Microsoft"</li>
+      <li>Add a keyword: "culture", "working at", "interview" or "employee"</li>
+      <li>Sort by New for recent takes, or Top for the most-upvoted</li>
+      <li>Check for a company subreddit, e.g. r/Amazon, r/Google</li>
+    </ol>
+
+    <div class="prompt">
+      <div class="plabel">Copy-ready prompt - culture read</div>
+      <pre>I'm researching <span class="fill">[company name]</span> as a potential employer. Help me understand:
+1. Their values and how they show up in practice
+2. What the work environment is typically like
+3. Any red flags or positive signals about their culture
+4. How employees typically describe working there
+
+Focus on factual, publicly available information rather than speculation.</pre>
+    </div>
+  </section>
+
+  <section>
+    <div class="step"><span class="step-num">3</span><h2>Score the business outlook</h2><span class="step-time">15 min</span></div>
+    <p class="lede">A great culture at a shrinking company is a short-lived job. Classify each one in under five minutes.</p>
+
+    <div class="tiers">
+      <div class="tier strong">
+        <div class="label">Strong growth</div>
+        <div class="n">15%+</div>
+        <p>Public: trailing revenue growth above 15%. Private: funding in the last 12 months plus headcount up more than 20%.</p>
+      </div>
+      <div class="tier grow">
+        <div class="label">Growing</div>
+        <div class="n">5-15%</div>
+        <p>Public: revenue growth of 5 to 15%. Private: funding in the last two years with steady expansion.</p>
+      </div>
+      <div class="tier stable">
+        <div class="label">Stable</div>
+        <div class="n">0-5%</div>
+        <p>Public: revenue growth under 5%. Private: little recent funding, headcount flat. Consistent, but not expanding.</p>
+      </div>
+    </div>
+
+    <h3>The 3-step quick assessment</h3>
+    <ol class="howto">
+      <li>Public company? Check Yahoo Finance for revenue growth and P/E vs the industry. Private? One Crunchbase look at funding and headcount.</li>
+      <li>Confirm with one source: analyst upgrades and new markets for Strong Growth, steady releases for Growing, flat performance for Stable.</li>
+      <li>News pulse: Google "[company] growth [year]" and read only headlines from the past three months.</li>
+    </ol>
+
+    <div class="prompt">
+      <div class="plabel">Copy-ready prompt - business health</div>
+      <pre>Give me a brief business analysis of <span class="fill">[company name]</span>:
+1. Current market position and main competitors
+2. Recent growth trajectory and business health indicators
+3. Notable challenges or opportunities
+4. Recent news that might affect hiring (expansion, layoffs, funding)
+
+Keep it concise and based on publicly available information.</pre>
+    </div>
+  </section>
+
+  <section>
+    <div class="step"><span class="step-num">4</span><h2>Rank your top 10</h2><span class="step-time">10 min</span></div>
+    <p class="lede">Sort your spreadsheet by culture and outlook, then trust your gut on the ties.</p>
+
+    <div class="pull">
+      <p>Stuck between two similar companies? Ask yourself one question: "If I got an offer from both tomorrow, which would I take?"</p>
+      <p>The answer is your ranking.</p>
+    </div>
+
+    <div class="prompt">
+      <div class="plabel">Copy-ready prompt - final ranking</div>
+      <pre>I've researched these companies as potential employers:
+<span class="fill">[paste your list with brief notes]</span>
+
+Help me rank my top 10. Consider the match with my background in <span class="fill">[your expertise]</span>, growth potential and stability, and culture fit with my priorities: <span class="fill">[list 2-3]</span>.
+
+Then suggest which 5-7 to focus on first, and why.</pre>
+    </div>
+  </section>
+
+  <section>
+    <div class="step"><span class="step-num">5</span><h2>Set the alerts, then keep it alive</h2><span class="step-time">5 min</span></div>
+    <p class="lede">Roles often post on a company's own career page before they hit the big boards. Get there first.</p>
+    <ol class="howto">
+      <li>On each top-10 career page, create a job alert for your role category</li>
+      <li>Weekly, 15 minutes: check for new postings and follow up on any warm connections</li>
+      <li>Monthly, 30 minutes: add 3 to 5 new companies, drop the ones that no longer fit, refresh your notes</li>
+    </ol>
+  </section>
+
+  <section>
+    <div class="step"><span class="step-num">6</span><h2>No time? The 10-minute emergency plan</h2></div>
+    <p class="lede">Interview tomorrow and no research done? This is the minimum that keeps you from walking in cold.</p>
+
+    <div class="example">
+      <h3>Interview in the morning</h3>
+      <ul>
+        <li><span class="min">3 min</span> - Read the website's About, Careers and Leadership pages</li>
+        <li><span class="min">2 min</span> - Skim the latest press releases or news</li>
+        <li><span class="min">2 min</span> - Check their LinkedIn for recent posts and headcount</li>
+        <li><span class="min">3 min</span> - Look up your interviewer on LinkedIn for a connection point</li>
+      </ul>
+    </div>
+  </section>
+
+  <section>
+    <div class="step"><span class="step-num">7</span><h2>You did the hour right if...</h2></div>
+    <p class="lede">A working target list changes how the rest of your search feels. Watch for these signals.</p>
+
+    <div class="checklist">
+      <ul>
+        <li>You have 10 companies ranked, not 100 tabs open</li>
+        <li>Every company has a culture score and a growth rating</li>
+        <li>Your response rate to applications climbs</li>
+        <li>Networking conversations feel more meaningful, not random</li>
+        <li>You walk into interviews knowing the company cold</li>
+        <li>Job alerts are live on all 10 career pages</li>
+      </ul>
+      <p class="note">Quality over quantity. Ten well-researched companies beat a hundred blind applications every time.</p>
+    </div>
+  </section>
+
+  <div class="cta">
+    <h2>Start the clock</h2>
+    <p>Do not try to research 50 companies. Open one spreadsheet, set a 60-minute timer, and get to a ranked top 10.</p>
+    <p>Ten companies you actually understand will out-perform a month of scattershot applying.</p>
+  </div>
+
+  <footer>
+    <p>&copy; 2026 Hired in Data</p>
+  </footer>
+
+</div>
+
+</body>
+</html>
