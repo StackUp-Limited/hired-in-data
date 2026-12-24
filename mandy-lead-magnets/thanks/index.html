@@ -25,8 +25,17 @@
   </div>
 </section>
 <main class="wrap">
-  <section class="card optin" style="text-align:left">
-    <h2>Can't see it?</h2>
+  <section class="card optin" id="next">
+    <span class="label">While you wait</span>
+    <h2>Unlock our Behavioural Interview Playbook</h2>
+    <p>Build two or three stories that answer almost any behavioural question. It comes with worksheets you can reuse for every company.</p>
+    <!-- Tally form 7XNgJZ, the same survey as thanks.hiredindata.com. On submit it shows the
+         playbook link, and qualified leads go to Close, Aura and #sales-leads-bot. -->
+    <iframe data-tally-src="https://tally.so/embed/7XNgJZ?alignLeft=1&hideTitle=1&transparentBackground=1&dynamicHeight=1" width="100%" height="360" style="border:0;display:block;text-align:left" title="Get the Behavioural Interview Playbook"></iframe>
+    <p class="fine">Form not loading? <a href="https://tally.so/r/7XNgJZ" target="_blank" rel="noopener">Open it here</a></p>
+  </section>
+  <section class="card" style="margin-top:20px">
+    <h2 style="font-size:24px;margin-bottom:6px">Can't see the email?</h2>
     <p style="margin-bottom:0">Give it a couple of minutes, then check your spam and promotions folders. It comes from Mandy Liu (mandy@stackupltd.com). Move it to your primary inbox so you don't miss the next ones.</p>
   </section>
   <section class="section">
@@ -43,5 +52,22 @@
 <footer>&copy; <span id="yr">2026</span> Hired in Data</footer>
 <script>(function(){var m={cheatsheet:"cheatsheet",network:"templates",negotiation:"playbook"};var k=location.hostname.split(".")[0];if(m[k])document.getElementById("thing").textContent=m[k];})();
 document.getElementById("yr").textContent = new Date().getFullYear();</script>
+<script>
+  // Fill the survey's hidden fields before Tally loads it: name + email from the opt-in form,
+  // the visit's own parameters (trakyo_id, utm_*), and which lead magnet they came from.
+  (function(){try{
+    var f=document.querySelector("iframe[data-tally-src]"),u=new URL(f.getAttribute("data-tally-src")),d={};
+    try{d=JSON.parse(sessionStorage.getItem("hid_optin")||"{}")}catch(e){}
+    if(d.name)u.searchParams.set("name",d.name);
+    if(d.email)u.searchParams.set("email",d.email);
+    var s=window.hidForward?window.hidForward(u.toString()):u.toString();
+    u=new URL(s);
+    if(!u.searchParams.has("utm_source"))u.searchParams.set("utm_source","mandy-"+location.hostname.split(".")[0]);
+    f.setAttribute("data-tally-src",u.toString());
+  }catch(e){}})();
+</script>
+<script>
+  (function(){var d=document,w="https://tally.so/widgets/embed.js",v=function(){"undefined"!=typeof Tally?Tally.loadEmbeds():d.querySelectorAll("iframe[data-tally-src]:not([src])").forEach(function(e){e.src=e.dataset.tallySrc})};var s=d.createElement("script");s.src=w;s.onload=v;s.onerror=v;d.body.appendChild(s)})();
+</script>
 </body>
 </html>

@@ -7,6 +7,8 @@
  *   - links/redirects to our other domains (egorhowell.com <-> hiredindata.com)
  *     and to the booking/form vendors we use, with ALL incoming params;
  *   - the Aura booking embed, which Trakyo doesn't know, before aura.js reads it;
+ *   - the Tally form embed (data-tally-src), before Tally's embed.js loads it,
+ *     so the form's hidden fields (trakyo_id, utm_*) get filled;
  *   - a hidden trakyo_id input on every <form> (Trakyo fills these);
  *   - window.hidForward(url) / window.hidParams() for our own JS redirects and
  *     form posts.
@@ -33,6 +35,21 @@
     return p;
   }
 
+  // Name and email the visitor just typed into an opt-in form on this page
+  // (Kit field names), so the thank-you page survey doesn't ask again.
+  function optinDetails() {
+    var out = {};
+    try {
+      var f = document.getElementById('optin') || document.querySelector('form');
+      if (!f) return out;
+      var n = f.querySelector('[name="fields[first_name]"]');
+      var m = f.querySelector('[name="email_address"]');
+      if (n && n.value.trim()) out.name = n.value.trim();
+      if (m && m.value.trim()) out.email = m.value.trim();
+    } catch (e) {}
+    return out;
+  }
+
   // Add any of this page's params the target URL doesn't already have.
   function forward(url) {
     try {
@@ -42,9 +59,19 @@
       var p = params();
       if (!p) return url;
       var changed = false;
+      // name/email only ever travel to the survey (Tally) or the thank-you page.
+      var personal = /^(name|email)$/;
+      var allowPersonal = /(^|\.)tally\.so$/i.test(u.hostname) || /^thanks\.hiredindata\.com$/i.test(u.hostname);
       p.forEach(function (v, k) {
+        if (personal.test(k) && !allowPersonal) return;
         if (!u.searchParams.has(k)) { u.searchParams.set(k, v); changed = true; }
       });
+      // Opt-in -> thank-you page: carry the name and email across too.
+      if (/^thanks\.hiredindata\.com$/i.test(u.hostname) && u.hostname !== window.location.hostname) {
+        var d = optinDetails();
+        if (d.name && !u.searchParams.has('name')) { u.searchParams.set('name', d.name); changed = true; }
+        if (d.email && !u.searchParams.has('email')) { u.searchParams.set('email', d.email); changed = true; }
+      }
       return changed ? u.toString() : url;
     } catch (e) { return url; }
   }
@@ -67,6 +94,14 @@
     }
   }
 
+  function tagTally(el) {
+    var u = el.getAttribute('data-tally-src');
+    if (u) {
+      var next = forward(u);
+      if (next !== u) el.setAttribute('data-tally-src', next);
+    }
+  }
+
   function tagForm(f) {
     if (f.querySelector('input[name="trakyo_id"]')) return;
     var i = document.createElement('input');
@@ -82,11 +117,13 @@
     if (node.matches('a[href]')) tagLink(node);
     if (node.matches('[data-aura-scheduler]')) tagEmbed(node);
     if (node.matches('form')) tagForm(node);
-    var i, list = node.querySelectorAll('a[href], [data-aura-scheduler], form');
+    if (node.matches('iframe[data-tally-src]')) tagTally(node);
+    var i, list = node.querySelectorAll('a[href], [data-aura-scheduler], form, iframe[data-tally-src]');
     for (i = 0; i < list.length; i++) {
       var el = list[i];
       if (el.tagName === 'A') tagLink(el);
       else if (el.tagName === 'FORM') tagForm(el);
+      else if (el.tagName === 'IFRAME') tagTally(el);
       else tagEmbed(el);
     }
   }
@@ -112,6 +149,13 @@
   document.addEventListener('submit', function (e) {
     var f = e.target;
     if (f && f.tagName === 'FORM') {
+      // Remember name + email for this tab only, so the playbook survey on the
+      // check-your-inbox page doesn't ask for them again.
+      try {
+        var nm = f.querySelector('[name="fields[first_name]"], input[name="name"]');
+        var em = f.querySelector('input[type="email"]');
+        if (em && em.value.trim()) sessionStorage.setItem('hid_optin', JSON.stringify({ name: nm ? nm.value.trim() : '', email: em.value.trim() }));
+      } catch (err) {}
       tagForm(f);
       var input = f.querySelector('input[name="trakyo_id"]');
       var p = params();
