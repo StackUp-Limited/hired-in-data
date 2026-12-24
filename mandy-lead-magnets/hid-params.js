@@ -149,6 +149,13 @@
   document.addEventListener('submit', function (e) {
     var f = e.target;
     if (f && f.tagName === 'FORM') {
+      // Remember name + email for this tab only, so the playbook survey on the
+      // check-your-inbox page doesn't ask for them again.
+      try {
+        var nm = f.querySelector('[name="fields[first_name]"], input[name="name"]');
+        var em = f.querySelector('input[type="email"]');
+        if (em && em.value.trim()) sessionStorage.setItem('hid_optin', JSON.stringify({ name: nm ? nm.value.trim() : '', email: em.value.trim() }));
+      } catch (err) {}
       tagForm(f);
       var input = f.querySelector('input[name="trakyo_id"]');
       var p = params();
